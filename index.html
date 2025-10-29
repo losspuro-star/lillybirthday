@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Lilly</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #fce4ec;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    #giftBox {
+      width: 150px;
+      height: 150px;
+      background: url('https://pngimg.com/uploads/gift/gift_PNG100325.png') no-repeat center/cover;
+      cursor: pointer;
+      animation: bounce 1s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    #welcomeText {
+      font-size: 24px;
+      color: #d81b60;
+      margin-top: 20px;
+      font-weight: bold;
+      display: none;
+    }
+
+    #touchText {
+      font-size: 16px;
+      color: #555;
+      margin-top: 10px;
+      display: none;
+    }
+
+    #messages {
+      display: none;
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    #messages p {
+      font-size: 18px;
+      margin: 10px 0;
+      color: #6a1b9a;
+    }
+
+    #surpriseBtn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #d81b60;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #photoReveal {
+      display: none;
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    #photoReveal img {
+      width: 200px;
+      border-radius: 50%;
+      border: 5px solid #d81b60;
+    }
+
+    #birthdayText {
+      font-size: 24px;
+      color: #d81b60;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: red;
+      animation: fall 3s linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(100vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="giftBox" onclick="openGift()"></div>
+  <div id="welcomeText">WELCOME LILLY ❣</div>
+  <div id="touchText">Touch here</div>
+
+  <div id="messages">
+    <p>1. You're my lady luck in my life</p>
+    <p>2. Thanks for coming to my life</p>
+    <p>3. I really love you so much</p>
+    <p>4. I need you in my life</p>
+    <button id="surpriseBtn" onclick="showSurprise()">Here's your surprise 🎁</button>
+  </div>
+
+  <div id="photoReveal">
+    <img src="Kalyani photo.jpg" alt="Kalyani's Photo" />
+    <div id="birthdayText">Happy Birthday Kalyani 😍</div>
+  </div>
+
+  <script>
+    function openGift() {
+      document.getElementById('giftBox').style.display = 'none';
+      document.getElementById('welcomeText').style.display = 'block';
+      document.getElementById('touchText').style.display = 'block';
+      setTimeout(() => {
+        document.getElementById('messages').style.display = 'block';
+      }, 1000);
+    }
+
+    function showSurprise() {
+      document.getElementById('photoReveal').style.display = 'block';
+      launchConfetti();
+    }
+
+    function launchConfetti() {
+      for (let i = 0; i < 100; i++) {
+        let confetti = document.createElement('div');
+        confetti.classList.add('confetti');
+        confetti.style.left = Math.random() * window.innerWidth + 'px';
+        confetti.style.background = 'hsl(${Math.random() * 360}, 100%, 50%)';
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 3000);
+      }
+    }
+  </script>
+
+</body>
+</html>
